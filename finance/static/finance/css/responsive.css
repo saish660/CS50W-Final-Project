@@ -1,0 +1,16 @@
+@media screen and (max-width: 800px) {
+    .wide-investment-card {
+        padding: 10px 5px;
+    }
+
+    .wide-investment-card .investment-price-change-value {
+        display: none;
+    }
+
+    .wide-investment-card .add-investment-to-watchlist-btn {
+        right: 10px;
+    }
+}
+
+@media screen and (min-width: 800px) {
+}

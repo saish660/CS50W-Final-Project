@@ -1,0 +1,56 @@
+{% extends 'finance/layouts/pageLayout.html' %}
+{% load static %}
+
+{% block title %}
+    Capstone: {{ symbol }}
+{% endblock %}
+
+{% block head %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="{% static 'finance/css/quote.css' %}">
+{% endblock %}
+
+{% block body %}
+    <div class="quote_card">
+        <div class="quote_data">
+            <span class="quote_symbol">{{ symbol }}</span>
+            <h3 class="quote_name">{{ name }}</h3>
+            <div class="quote_price_div">
+                <span class="quote_price">{{ currency }}{{ price|floatformat:2 }}</span>
+                <span>
+                    <span class="quote_change_percent {% if change_percentage > 0 %} green_percent {% elif change_percentage < 0 %} red_percent {% endif %}">{{ change_percentage|floatformat:2 }}%</span>
+                    <span class="quote_change_value {% if change > 0 %} green_value {% elif change < 0 %} red_value {% endif %}" data-price-change="{{ change }}">{{ currency }}{{ change|floatformat:2 }}</span>
+                </span>
+            </div>
+            <div>
+                {% if request.user.is_authenticated %}
+                    {% if symbol.upper in request.user.watchlist %}
+                        <span id="add_to_watchlist_btn">Remove from watchlist</span>
+                    {% else %}
+                        <span id="add_to_watchlist_btn">Add to watchlist</span>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="chart_div">
+            <canvas id="myChart"></canvas>
+        </div>
+        <div class="graph-period-options">
+            <span data-period="1d" class="graph-period">1d</span>
+            <span data-period="5d" class="graph-period">5d</span>
+            <span data-period="1m" class="graph-period">1m</span>
+            <span data-period="3m" class="graph-period">3m</span>
+            <span data-period="6m" class="graph-period">6m</span>
+            <span data-period="1y" class="graph-period">1y</span>
+            <span data-period="5y" class="graph-period">5y</span>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+{% block body_imports %}
+    <script src="{% static 'finance/js/quote.js' %}" type="module"></script>
+{% endblock %}

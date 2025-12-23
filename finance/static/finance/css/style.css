@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    /* border: 1px solid red; */
+}
+
+body {
+    margin-top: 80px;
+    font-family: 'Outfit', sans-serif;
+    background: #e5fff4;
+}
+
+.screen-cover {
+    background-color: hsla(0, 0%, 0%, 0.08);
+    position: fixed;
+    top: 0;
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+}
+
+.visible-screen-cover {
+    display: block;
+}
+
+.content-div {
+    max-width: 1000px;
+    margin: 0 auto;
+    min-height: calc(100vh - (70px + 70px));
+}
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    background: linear-gradient(180deg, #449772, #3fa777, #097644);
+    box-shadow: 0 1px 20px rgba(0, 0, 0, .5);
+    width: 100vw;
+    height: 70px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    z-index: 9;
+}
+
+.main-menu-icon {
+    padding: 5px;
+    cursor: pointer;
+}
+
+.main-site-name {
+    margin-left: 15px;
+    font-size: 26px;
+    line-height: 20px;
+    color: white;
+}
+
+.clean-link {
+    color: black;
+    text-decoration: none;
+    display: inline-block;
+    cursor: default;
+}
+
+.menu-link {
+    padding: 10px 25px;
+    margin: 5px 0;
+    width: 100%;
+    border-radius: 20px;
+    cursor: pointer;
+
+}
+.menu-link:hover {
+    border: .1px solid black;
+}
+
+.main-menu {
+    display: inline-block;
+    background: white;
+    width: 200px;
+    padding: 15px;
+    border-radius: 20px;
+    position: fixed;
+    left: -300px;
+    transition: .2s all;
+    z-index: 11;
+}
+
+.snackbar {
+  position: fixed;
+  top: 80px;
+  width: calc(100% - 40px);
+  max-width: 700px;
+  display: inline-block;
+  border-radius: 0 10px 10px 0;
+  background: black;
+  color: white;
+  z-index: 7;
+  box-shadow: 0 3px 10px 5px rgba(0, 0, 0, 0.49);
+  transition: .3s all ease-in;
+  left: -100%;
+  overflow-x: hidden;
+
+}
+
+.snackbar p {
+  padding: 15px 25px;
+}
+
+.snackbar div {
+  width: 100%;
+  height: 3px;
+  background: white;
+  transition: all 5s linear;
+}
+
+.visible-menu {
+    left: 10px;
+    top: 80px;
+}
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    height: 70px;
+    width: 100%;
+    color: white;
+    background-color: black;
+}
+
+.market-indices-div {
+    /* border: 1px solid grey; */
+    padding: 10px;
+    margin: 20px 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    /* justify-content: center; */
+    overflow-x: auto;
+    column-gap: 10px;
+
+}
+
+.market-index {
+    background-color: rgba(20, 256, 200, .1);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, .1);
+    padding: 10px 20px;
+    border-radius: 20px;
+    white-space: nowrap;
+
+}
+
+.market-index div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    column-gap: 20px;
+}
+
+.market-index .index-name {
+    font-weight: bold;
+}
+
+.market-index .index-value {
+    font-size: 14px;
+}
+
+.market-index .index-change-percent {
+    font-size: 14px;
+}
+
+.market-index .index-change-value {
+    font-size: 14px;
+}
+
+.wide-investment-card {
+    background-color: hsl(0, 0%, 100%);
+    display: flex;
+    padding: 20px;
+    border-top: .1px solid rgb(210, 207, 207);
+    justify-content: space-between;
+    text-decoration: none;
+    color: black;
+}
+
+.wide-investment-card div , a{
+    display: flex;
+    align-items: center;
+}
+
+.homepage-watchlist-div {
+    margin: 20px 0;
+}
+
+.homepage-watchlist-div h3 {
+    border-top: .1px solid rgb(210, 207, 207);
+    font-size: 24px;
+    font-weight: 300;
+    padding: 10px 30px;
+}
+
+.investment-symbol {
+    background-color: #006a50;
+    color: white;
+    padding: 3px 7px;
+    margin: 0 10px;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.wide-investment-card > div:first-child {
+    width: 50%;
+
+}
+
+.wide-investment-card .investment-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wide-investment-card .investment-price-change-percent {
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 0 10px
+}
+
+.portfolio-div {
+    background: #b8f3e0;
+    box-shadow: inset 1px 1px 50px 5px rgb(108, 192, 164);
+    margin: 0 20px;
+    padding: 20px;
+    border-radius: 25px;
+}
+
+.portfolio-div h3 {
+    font-size: 24px;
+    font-weight: 300;
+}
+
+.portfolio-div .portfolio-details {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.portfolio-details .portfolio-change-details {
+    margin: 10px 0;
+}
+
+.portfolio-div .portfolio-price {
+    font-weight: bold;
+    font-size: 40px;
+    margin-right: 20px;
+}
+
+.portfolio-div .portfolio-price-change-percent {
+    font-size: 18px;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.portfolio-div .portfolio-price-change-value {
+    font-size: 18px;
+    padding: 5px 10px;
+
+}
+
+.portfolio-div .oneday-change-container {
+    display: inline-block;
+
+}
+
+.oneday-change-container > div {
+    display: block;
+    padding: 10px 0;
+}
+
+.green_percent {
+    background: #d4f6cc;
+    color: #006e1a
+}
+
+.red_percent {
+    background: #fad4d4;
+    color: #9a000f;
+}
+
+.green_value {
+    color: #006e1a
+}
+
+.red_value {
+    color: #9a000f;
+}
+
+.add-investment-to-watchlist-btn {
+    position: relative;
+    z-index: 9;
+}

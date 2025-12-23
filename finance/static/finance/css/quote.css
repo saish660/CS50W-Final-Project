@@ -1,0 +1,74 @@
+.quote_card {
+
+}
+
+.quote_data {
+    background: #ffffff;
+    margin: 100px 10px;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+
+.quote_price_div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.quote_symbol {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #006a50;
+    color: white;
+}
+
+.quote_data span {
+    display: inline-block;
+}
+
+.quote_name {
+    font-size: 1.9em;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.quote_price {
+    font-size: 2.4em;
+    margin-right: 15px;
+}
+
+.quote_change_percent {
+    font-size: 1.1em;
+    margin-right: 15px;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.quote_change_value {
+    font-size: 1.1em;
+}
+
+#add_to_watchlist_btn {
+    background: #008662;
+    color: white;
+    padding: 8px 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.graph-period-options {
+    display: flex;
+    justify-content: space-around;
+    max-width: 500px;
+    margin: 10px 0;
+    padding: 10px 0;
+}
+
+.graph-period-options .graph-period {
+    padding: 10px;
+    border-radius: 5px;
+    background: rgba(0, 106, 80, 0.15);
+    cursor: pointer;
+}

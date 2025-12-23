@@ -1,0 +1,8 @@
+beautifulsoup4==4.12.3
+currency-symbols==2.0.3
+CurrencyConverter==0.18.5
+numpy==2.2.1
+pandas==2.2.3
+yfinance==0.2.58
+Django~=5.1.4
+pytz~=2024.2

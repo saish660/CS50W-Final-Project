@@ -1,0 +1,40 @@
+{% extends "finance/layouts/pageLayout.html" %}
+{% load static %}
+{% load math_operations %}
+
+{% block title %}
+    Leaderboard
+{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'finance/css/leaderboard.css' %}">
+{% endblock %}
+
+{% block body %}
+    <h3 class="main-subtitle">Leaderboard</h3>
+    <div class="sort_options_div">
+        <span>Sort by:</span>
+        <a href="{% url 'leaderboard' %}" class="sort_option {% if mode is None %} selected_sort_option {% endif %}">Unrealised Gains</a>
+        <a href="{% url 'realised_gain_leaderboard' 1 %}" class="sort_option {% if mode is not None %} selected_sort_option {% endif %}">Realised Gains</a>
+    </div>
+    <div class="leaderboard_card_div">
+        {% for username, portfolio in portfolios %}
+            <div class="leaderboard_card {% if request.user.username == username %} same_user {% endif %} {% if forloop.counter0|add:1 == 1 %} top-rank {% endif %}">
+                <span>
+                    <span class="rank">{{ forloop.counter0|add:1 }}</span>
+                    <span class="username">{{ username }}</span>
+                </span>
+                <span>
+                    <span class="portfolio_value">${{ portfolio.value|floatformat:2 }}</span>
+                        {% if mode is not None %}
+                            <span class="change_value change {% if portfolio.gain_loss > 0 %} green_percent {% elif portfolio.gain_loss < 0 %} red_percent {% endif %}">${{ portfolio.gain_loss|floatformat:2 }}</span>
+                        {% else %}
+                            <span class="change_value change {% if portfolio.change_value > 0 %} green_percent {% elif portfolio.change_value < 0 %} red_percent {% endif %}">${{ portfolio.change_value|floatformat:2 }}</span>
+                            <span class="change_percent change {% if portfolio.change_percent > 0 %} green_percent {% elif portfolio.change_percent < 0 %} red_percent {% endif %}">{{ portfolio.change_percent|floatformat:2 }}%</span>
+                        {% endif %}
+                </span>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}

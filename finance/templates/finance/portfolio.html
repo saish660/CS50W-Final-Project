@@ -1,0 +1,186 @@
+{% extends 'finance/layouts/pageLayout.html' %}
+{% load static %}
+{% load math_operations %}
+{% load datetime_operations %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block head %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'finance/css/portfolio.css' %}">
+{% endblock %}
+
+{% block body %}
+    <div class="portfolio-div">
+        <h3>Your Portfolio</h3>
+        <div class="portfolio_details_div">
+            <span>Realised Gain/Loss: ${{ request.user.portfolio_details.gain_loss|floatformat:2 }}</span>
+        </div>
+        {% if request.user.portfolio %}
+            <div class="portfolio-details">
+                <span class="portfolio-price">${{ portfolio_details.value|floatformat:2 }}</span>
+                <span class="portfolio-change-details">
+                    <span class="portfolio-price-change-percent {% if portfolio_details.change_percent > 0 %} green_percent {% elif portfolio_details.change_percent < 0 %} red_percent {% endif %}">{{ portfolio_details.change_percent|floatformat:2 }}%</span>
+                    <span class="portfolio-price-change-value {% if portfolio_details.change_value > 0 %} green_value {% elif portfolio_details.change_value < 0 %} red_value {% endif %}">${{ portfolio_details.change_value|floatformat:2 }}</span>
+                </span>
+
+            </div>
+
+            <div class="oneday-change-container">
+                <span>Your stocks today:</span>
+                <div>
+                    <span class="portfolio-price-change-percent {% if portfolio_details.oneday_change_percent > 0 %} green_percent {% elif portfolio_details.oneday_change_percent < 0 %} red_percent {% endif %}">{{ portfolio_details.oneday_change_percent|floatformat:2 }}%</span>
+                    <span class="portfolio-price-change-value {% if portfolio_details.oneday_change_value > 0 %} green_value {% elif portfolio_details.oneday_change_value < 0 %} red_value {% endif %}">${{ portfolio_details.oneday_change_value|floatformat:2 }}</span>
+                </div>
+            </div>
+
+            <div class="chart_div portfolio-graph-div">
+                <canvas id="myChart"></canvas>
+            </div>
+
+        {% else %}
+            <div class="portfolio-details">
+                <span class="portfolio-price">${{ portfolio_details.value|floatformat:2 }}</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <span id="addInvestmentBtn" class="btn">+ Add Investment</span>
+
+    <form id="dialogBox" class="dialog-box">
+        <div class="row">
+            <label for="searchField">Symbol:</label>
+            <input type="text" id="searchField" name="symbol" placeholder="Symbol">
+        </div>
+
+        <div class="row">
+            <label for="floatInput">Quantity:</label>
+            <input type="number" step="any" id="floatInput" name="quantity" placeholder="Quantity">
+        </div>
+
+        <div class="row">
+            <div class="spacer"></div>
+
+            <span id="cancelBtn" class="btn">Cancel</span>
+            <span id="addInvestmentConfirmBtn" class="btn btn-primary">Add</span>
+        </div>
+    </form>
+
+    <form class="record-sale-dialog-box" id="record-sale-dialog-box">
+        <div>
+
+            <span>Record Sale: </span>
+            <span id="record-sale-symbol" class="investment-symbol"></span>
+        </div>
+        <div>
+            <span>Enter Quantity: </span>
+            <input type="number" placeholder="Quantity" class="total-quantity-input" min="0" step="1">
+            <button class="submit-record-sale-btn">Submit</button>
+        </div>
+    </form>
+
+
+    <div class="portfolio-investments">
+
+        {% if not request.user.portfolio %}
+            <div class="portfolio-investment-card">
+                <span>No investments yet</span>
+            </div>
+        {% else %}
+            {% for symbol, investment_data in portfolio.items %}
+                <div class="portfolio-investment-card">
+                    <div class="top-section-container">
+                        <a class="top-section clean-link" href="{% url 'quote' symbol %}">
+                            <span class="investment-symbol">{{ symbol }}</span>
+                            <span class="investment-name-container">
+                        <span class="investment-name">
+                            {% if investment_data.data.name %}
+                                {{ investment_data.data.name }}
+                            {% else %}
+                                ---
+                            {% endif %}
+                        </span>
+                        </span>
+                            <span>
+                        <span class="current-price">{{ investment_data.data.currency }}{{ investment_data.data.price|floatformat:2 }}</span>
+                        <span class="investment-price-change-percent {% if investment_data.data.change_percentage > 0 %} green_percent {% elif investment_data.data.change_percentage < 0 %} red_percent {% endif %}">{{ investment_data.data.change_percentage|floatformat:2 }}%</span>
+
+                    </span>
+                        </a>
+
+
+                    </div>
+                    <div class="bottom-section">
+                    <span>
+                        <span class="total-invested">Total Invested:</span>
+                        <span>{{ investment_data.data.currency }}{{ investment_data.total_invested|floatformat:2 }}</span>
+                    </span>
+                        <span>
+                        <span class="quantity">Total Quantity:</span>
+                        <span>{{ investment_data.total_quantity }}</span>
+                    </span>
+                        <span>
+                        <span>Current Value:</span>
+                            <span class="investment-price-change-value {% if investment_data.current_price > investment_data.total_invested %} green_value {% elif investment_data.current_price < investment_data.total_invested %} red_value {% endif %}">{{ investment_data.data.currency }}{{ investment_data.current_price|floatformat:2 }}</span>
+                        </span>
+                        <span>
+                        <span>Gain/loss:</span>
+                       <span class="investment-price-change-value {% if investment_data.price_change > 0 %} green_value {% elif investment_data.price_change < 0 %} red_value {% endif %}">{{ investment_data.data.currency }}{{ investment_data.price_change|floatformat:2 }}</span>
+                        </span>
+                    </div>
+                    <div class="purchase-table-div">
+
+                        <table class="purchases-table">
+                            <thead>
+
+                            <tr>
+                                <th></th>
+                                <th>Purchase Date</th>
+                                <th>Quantity</th>
+                                <th>Purchase Price</th>
+                                <th>Price Change</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for purchase in investment_data.purchases %}
+                                <tr>
+                                    <td>
+                                        <svg class="delete-purchase-icon record_sale" data-symbol="{{ symbol }}"
+                                             data-total-quantity="{{ purchase.quantity }}"
+                                             data-uuid="{{ purchase.uuid }}"
+                                             viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                             transform="rotate(90)">
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path d="M4.72848 16.1369C3.18295 14.5914 2.41018 13.8186 2.12264 12.816C1.83509 11.8134 2.08083 10.7485 2.57231 8.61875L2.85574 7.39057C3.26922 5.59881 3.47597 4.70292 4.08944 4.08944C4.70292 3.47597 5.5988 3.26922 7.39057 2.85574L8.61875 2.57231C10.7485 2.08083 11.8134 1.83509 12.816 2.12264C13.8186 2.41018 14.5914 3.18295 16.1369 4.72848L17.9665 6.55812C20.6555 9.24711 22 10.5916 22 12.2623C22 13.933 20.6555 15.2775 17.9665 17.9665C15.2775 20.6555 13.933 22 12.2623 22C10.5916 22 9.24711 20.6555 6.55812 17.9665L4.72848 16.1369Z"
+                                                      stroke="#000000" stroke-width="1.176"></path>
+                                                <circle cx="8.60724" cy="8.87891" r="2"
+                                                        transform="rotate(-45 8.60724 8.87891)" stroke="#000000"
+                                                        stroke-width="1.176"></circle>
+                                            </g>
+                                        </svg>
+                                    </td>
+                                    <td>
+                                        {{ purchase.date|format_iso_date }}
+                                    </td>
+                                    <td>{{ purchase.quantity }}</td>
+                                    <td>{{ investment_data.data.currency }}{{ purchase.price|floatformat:2 }}</td>
+                                    <td class="investment-price-change-value {% if investment_data.data.price|subtract:purchase.price > 0 %} green_value {% elif investment_data.data.price|subtract:purchase.price < 0 %} red_value {% endif %}">
+                                        {{ investment_data.data.currency }}{{ investment_data.data.price|subtract:purchase.price|floatformat:2 }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+{% endblock %}
+
+{% block body_imports %}
+    <script src="{% static 'finance/js/portfolio.js' %}" type="module"></script>
+{% endblock %}

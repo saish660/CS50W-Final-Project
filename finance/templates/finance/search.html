@@ -1,0 +1,26 @@
+{% extends 'finance/layouts/pageLayout.html' %}
+{% load static %}
+
+{% block title %}
+    Search
+{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'finance/css/search.css' %}">
+{% endblock %}
+
+{% block body %}
+    <h2 class="main-subtitle">Search</h2>
+    <div class="search-form">
+        <input type="text" placeholder="Search Symbol" id="search-bar" name="query">
+        <button id="go-btn">Go</button>
+    </div>
+
+    <div id="search-results-div">
+
+    </div>
+{% endblock %}
+
+{% block body_imports %}
+    <script src="{% static 'finance/js/search.js' %}" type="module"></script>
+{% endblock %}

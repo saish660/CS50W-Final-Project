@@ -1,0 +1,85 @@
+.main-subtitle {
+    font-size: 2em;
+    padding: 20px;
+    border-bottom: 1px solid silver;
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px 0;
+}
+
+#search-bar {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 106, 80, 0.27);
+    min-width: 50%;
+    max-width: 800px;
+    outline: none;
+}
+
+#go-btn {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    margin: 0 20px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #006a50;
+    color: #ffffff;
+
+}
+
+.search-results-div {
+
+}
+
+.search-result-card {
+    background: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    border-radius: 15px;
+    padding: 10px 20px;
+    margin: 20px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    text-decoration: none;
+    color: black;
+}
+
+.search-result-card * {
+    display: inline-block;
+    margin: 5px;
+}
+
+.quote-symbol {
+    margin: 0;
+}
+
+.quote-name {
+    font-size: 1.5em;
+}
+
+.quote-exchange {
+    color: rgb(0, 106, 80);
+}
+
+.quote-sector {
+    margin: 10px 3px;
+    padding: 5px 20px;
+    border: 2px solid rgba(0, 106, 80, 0.26);
+    border-radius: 15px;
+
+}
+.quote-industry {
+    margin: 10px 3px;
+    padding: 5px 20px;
+    border: 2px solid rgba(0, 106, 80, 0.56);
+    border-radius: 15px;
+
+}
