@@ -2,7 +2,7 @@
 
 #### Video Demo: https://youtu.be/DEfytcz2D5c
 
-
+(This is my final project for [CS50W](https://cs50.harvard.edu/web/) course)
 
 ## Description
 This is a web application/game made with Django, JS, HTML and CSS. It is a stock market investment game in which the players
@@ -85,6 +85,7 @@ the stock you want to invest in (Eg. `META`) along with the quantity of stocks y
  - There are two kinds of profits/gains:
    - `Realised gains`: are the profits made by a user after selling their investments.
    - `Unrealised gains`: is the profit/loss on the stocks purchased that are not yet sold.
+
 
 
  - Rankings on the `leaderboard` are on Unrealised gains by default, but the option to sort by Realised gains is available.
